@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATOM | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container" style="padding-top:50px;">
+        <div style="text-align:center; margin-bottom:30px;">
+            <i class="fas fa-atom text-purple" style="font-size:3rem;"></i>
+            <h2 class="text-cyan">ATOM</h2>
+        </div>
+
+        <div class="card">
+            <h3 style="text-align:center;">Create Account</h3>
+            <input type="email" id="email" placeholder="Email Address" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            <input type="password" id="password" placeholder="Password" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            
+            <button class="btn-primary" onclick="login()">LOGIN / REGISTER</button>
+        </div>
+    </div>
+    <script>
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if(email && password) {
+                localStorage.setItem('atom_user', email);
+                window.location.href = 'dashboard.html';
+            } else {
+                alert("Please enter email and password.");
+            }
+        }
+    </script>
+</body>
+</html>
