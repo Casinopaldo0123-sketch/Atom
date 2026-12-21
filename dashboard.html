@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATOM | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Header -->
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0;">
+        <div style="font-family:'Orbitron'; font-size:1.5rem; color:white;">
+            <i class="fas fa-atom text-purple"></i> ATOM
+        </div>
+        <div onclick="window.location.href='wallet.html'" style="cursor:pointer;">
+            <i class="fas fa-wallet text-cyan"></i> ₱<span id="header-balance">0.00</span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Daily Check In -->
+        <div class="card" style="text-align:center; border-color: var(--neon-gold);">
+            <div class="planet"></div>
+            <h3 class="text-gold">Daily Check-In</h3>
+            <p style="font-size:0.9rem; opacity:0.8;">Claim your daily ₱5.00 bonus!</p>
+            <button class="btn-primary" id="checkin-btn" onclick="claimBonus()">CHECK IN NOW</button>
+        </div>
+
+        <!-- Live Bot Activity -->
+        <div class="card">
+            <h3><i class="fas fa-robot text-cyan"></i> AI Trading Bot</h3>
+            <div style="height: 100px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 10px;">
+                <div class="chart-bar" style="height:40%; background:#ff5e62;"></div>
+                <div class="chart-bar" style="height:70%; background:#00f3ff;"></div>
+                <div class="chart-bar" style="height:50%; background:#b026ff;"></div>
+                <div class="chart-bar" style="height:90%; background:#ffd700;"></div>
+                <div class="chart-bar" style="height:60%; background:#00f3ff;"></div>
+            </div>
+            <p style="font-size:0.8rem; text-align:right; color:#00f3ff;">Live Profit: +₱<span id="live-profit">0.00</span></p>
+        </div>
+
+        <!-- Investment Tiers -->
+        <h3 style="margin-top:30px;">Select Plan</h3>
+        
+        <!-- Tier 1 -->
+        <div class="card tier-card" onclick="selectTier(150, 'Spark')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 1: Spark</strong>
+                <span class="text-cyan">1.8%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱150.00</div>
+            <small>Est. Monthly: ₱81.00</small>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="card tier-card" onclick="selectTier(300, 'Nebula')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 2: Nebula</strong>
+                <span class="text-cyan">2.1%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱300.00</div>
+            <small>Est. Monthly: ₱189.00</small>
+        </div>
+
+         <!-- Tier 3 -->
+         <div class="card tier-card" onclick="selectTier(600, 'Pulsar')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 3: Pulsar</strong>
+                <span class="text-cyan">2.5%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱600.00</div>
+            <small>Est. Monthly: ₱450.00</small>
+        </div>
+
+        <!-- Tier 4 -->
+        <div class="card tier-card" onclick="selectTier(1200, 'Quasar')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 4: Quasar</strong>
+                <span class="text-cyan">3.0%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱1,200.00</div>
+            <small>Est. Monthly: ₱1,080.00</small>
+        </div>
+
+        <!-- Tier 5 -->
+        <div class="card tier-card" onclick="selectTier(2400, 'Void')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 5: Void</strong>
+                <span class="text-cyan">3.5%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱2,400.00</div>
+            <small>Est. Monthly: ₱2,520.00</small>
+        </div>
+
+        <!-- Tier 6 -->
+        <div class="card tier-card" onclick="selectTier(4800, 'Singularity')">
+            <div style="display:flex; justify-content:space-between;">
+                <strong>Tier 6: Singularity</strong>
+                <span class="text-cyan">4.0%/day</span>
+            </div>
+            <div style="font-size:1.2rem; margin:10px 0;">₱4,800.00</div>
+            <small>Est. Monthly: ₱5,760.00</small>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
