@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATOM | Wallet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <h2 class="text-cyan"><i class="fas fa-wallet"></i> My Wallet</h2>
+        
+        <div class="card">
+            <p>Total Balance</p>
+            <h1 class="text-gold">₱<span id="total-balance">0.00</span></h1>
+        </div>
+
+        <!-- Cash In Section -->
+        <div class="card">
+            <h3>Cash In</h3>
+            <label>Select Method:</label>
+            <select id="payment-method" style="width:100%; padding:10px; margin-bottom:10px; background:#333; color:white; border:none;" onchange="updateQR(this.value)">
+                <option value="gcash">GCash</option>
+                <option value="maya">Maya (EON)</option>
+            </select>
+            
+            <div id="qr-section" style="text-align:center;">
+                <!-- Placeholder QR - Replace src with your actual GCash QR image URL later -->
+                <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GCASH_PLACEHOLDER" alt="QR Code" style="width:100%; max-width:200px; border-radius:10px;">
+                <p style="font-size:0.8rem; text-align:center; margin-top:5px;">Scan to Pay</p>
+            </div>
+
+            <input type="number" id="cash-in-amount" placeholder="Amount (₱)" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            
+            <button class="btn-primary" onclick="processCashIn()">CONFIRM PAYMENT</button>
+            <p style="font-size:0.7rem; text-align:center; margin-top:5px; color:#aaa;">Send screenshot proof if required.</p>
+        </div>
+
+        <!-- Cash Out Section -->
+        <div class="card">
+            <h3>Cash Out</h3>
+            <input type="text" id="wallet-name" placeholder="Wallet Name (e.g., John Doe)" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            <input type="text" id="wallet-number" placeholder="Phone Number" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            
+            <input type="number" id="cash-out-amount" placeholder="Amount (₱)" style="width:95%; padding:10px; margin-bottom:10px; background:#333; color:white; border:1px solid #555;">
+            
+            <button class="btn-primary" style="background:linear-gradient(45deg, #ff5e62, #ff9966);" onclick="processCashOut()">REQUEST PAYOUT</button>
+        </div>
+        
+        <button onclick="window.location.href='dashboard.html'" style="background:none; border:none; color:#aaa; width:100%; margin-top:20px;">Back to Dashboard</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
